@@ -1,0 +1,133 @@
+#https://github.com/Xinglab/DARTS/blob/master/Darts_DNN/bin/Darts_DNN
+#https://github.com/Xinglab/CLAM/blob/master/bin/CLAM
+
+#!/usr/bin/env python
+
+
+'''CROTON makes predictions for 60 bp input sequences
+This is the main entry for CROTON. CLAM is a comprehensive peak caller for CLIP/RIP-seq 
+data that considers both uniquely-mapped and multi-mapped reads.
+Example:
+	$ CROTON [realigner|peakcaller] <options>
+
+Authors:
+	Victoria Li <victoriali[at]hunterschools.org>
+	
+Citation:
+    @article{Li2021,
+        year = {2021},
+        author = {Victoria R Li and Zijun Zhang and Olga G Troyanskaya},
+        title = {{CROTON}: an automated and variant-aware deep learning framework for predicting {CRISPR}/Cas9 editing outcomes},
+        journal = {Bioinformatics}
+    }
+
+Date:
+    October 4, 2021
+'''
+
+# what is printed should be logged with logger
+
+import os
+import sys
+import logging
+import argparse as ap
+import datetime
+
+# parse arguments to a function, funtions should be in package
+# webserver and one hot encode stuff should be in package
+
+def run_webserver():
+	from manage import main
+
+def main():
+	"""main entry for CROTON
+	This function setup the logging and handle the input options
+	Args
+		None
+	Returns
+		None
+	"""
+	logger = setup_logger()
+	argparser = get_arg_parser()
+	args = argparser.parse_args()
+	
+	subcommand = args.subcommand
+	
+	# start CROTON webserver from terminal
+	# predict one hot encode within this single sequence in the terminal
+	# def croton_predict(seq):
+	# download as package, install in a complex path, in usr/local/python/env etc.
+
+	if subcommand == 'batch_pred':
+		batch_pred.parser( args )
+
+
+def setup_logger():
+	"""Set up the logger for the whole pipeline
+	Args
+		None
+	Returns
+		logger: logging object
+	"""
+	# setup logger
+	logger = logging.getLogger('CROTON')
+	logger.setLevel(logging.DEBUG)
+	# create file handler which logs even debug messages
+	#fh = logging.FileHandler(
+	#	'log.CLAM.'+'-'.join(str(datetime.datetime.now()).replace(':','-').split()) + '.txt')
+	fh = logging.FileHandler('log.CROTON.txt')
+
+	########write in doc, adds on with every use (if want to reset must delete file)
+
+	fh.setLevel(logging.INFO)
+	# create console handler with a higher log level
+	ch = logging.StreamHandler() # will output on screen
+	ch.setLevel(logging.DEBUG)
+	# create formatter and add it to the handlers
+	formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s -\n %(message)s') 
+					# time run, name = CROTON get Logger, level names can log different things, if debug is level in production level is info logger.info/debug different levels of print
+					# messages, give it like --> (at different levels as well)
+	#logger.info("this is a msg at info")
+	#logger.debug("dbug: var num")
+	
+	fh.setFormatter(formatter)
+	ch.setFormatter(formatter)
+	# add the handlers to the logger
+	logger.addHandler(fh)
+	logger.addHandler(ch)
+	return logger
+
+
+def get_arg_parser():
+	"""DOCSTRING
+	Args
+	Returns
+	"""
+	description = "%(prog)s -- CROTON Analysis of CRISPR/Cas9 Target Sequences" # program name
+	epilog = "For command line options of each sub-command, type: %(prog)s COMMAND -h"
+	
+	argparser = ap.ArgumentParser(description=description, epilog=epilog)
+	argparser.add_argument("--version", action="version", version="%(prog)s "+config.__version__)
+	
+	subparsers = argparser.add_subparsers( dest="subcommand" )
+	
+	# preprocessing
+	add_batch_pred_parser(subparsers)
+
+	return argparser
+
+
+def add_batch_pred_parser( subparsers ):
+	ag_prep = subparsers.add_parser("preprocessor", help="CLAM Preprocessor: tag read alignments to specific locus")
+	
+	
+	# input/output
+	ag_peakcaller.add_argument("-s", "--sequence", dest="variable name ex seq", type=str, required=True,
+		help="Filepaths for IP bam files, e.g ubam1,ubam2 mbam1,mbam2") 
+
+if __name__ == '__main__':
+	try:
+		main()
+	except KeyboardInterrupt:
+		sys.stderr.write("User interrupted; program terminated.")
+		sys.exit(0)

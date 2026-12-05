@@ -2,7 +2,6 @@ from django.shortcuts import render
 from .forms import SeqForm
 
 import numpy as np
-import tensorflow as tf
 from tensorflow.keras.models import load_model
 
 def one_hot_encode(seq, base_map):

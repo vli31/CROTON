@@ -1,3 +1,5 @@
+[![PyPI Install](https://img.shields.io/pypi/dm/amber-automl.svg?label=PyPI%20Installs)](https://pypi.org/project/amber-automl/)
+
 <a id='sec0'></a>
 # CROTON
 Please follow the following instructions to host CROTON on your local computer. CROTON is an automated and variant-aware CRISPR/Cas9 editing outcome predictor built on deep multi-task convolutional neural networks and neural architecture search. 
@@ -57,5 +59,9 @@ If you input the example nucleotide sequence "TCCAGGGCCTAATCTGACCGTCCTAGATACCTCA
 
 ## Contact
 If you encounter any issues or would like to give any feedback, feel free to leave a [GitHub issue](https://github.com/vli31/CROTON/issues).
+
+If you find CROTON useful in you research, please cite the following publication:
+
+Li VR, Zhang Z, Troyanskaya OG. CROTON: an automated and variant-aware deep learning framework for predicting CRISPR/Cas9 editing outcomes. *Bioinformatics*, 2021 Jul 37:i342–i348. https://doi.org/10.1093/bioinformatics/btab268.
 
 [Back to Top](#sec0)
